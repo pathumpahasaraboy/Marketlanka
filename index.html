@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarketLanka.com.lk | Online Shopping Sri Lanka</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="topRow">
+    <div class="bag">🛍️</div>
+    <div class="logo"><span class="m">Market</span><span class="o">Lanka</span><span class="g">.com.lk</span></div>
+    <div class="icons">
+      <span onclick="toast('Wishlist coming soon')">♡</span>
+      <span onclick="toast('No new notifications')">🔔</span>
+      <span onclick="showCart()">🛒<span class="badge" id="count">0</span></span>
+    </div>
+  </div>
+  <div class="search">
+    <input id="search" placeholder="Search products, brands, shops..." onkeyup="searchItems()">
+    <span class="cam">📷</span>
+    <button>Search</button>
+  </div>
+  <div class="deliver">
+    <span>📍 Deliver to <b>Colombo 07</b>⌄</span>
+    <span>🌐 Sinhala | <b>EN</b></span>
+  </div>
+</header>
+
+<div class="cats" id="cats"></div>
+
+<section class="hero">
+  <div class="heroText">
+    <small>MEGA SALE</small>
+    <h1>Up to <b>70% OFF</b></h1>
+    <p>Electronics, Fashion, Home &amp; More<br>Islandwide Delivery</p>
+    <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Shopping">
+</section>
+
+<div class="trust">
+  <div><span>🚚</span>Islandwide Delivery</div>
+  <div><span>🛡️</span>Buyer Protection</div>
+  <div><span>💵</span>Cash on Delivery</div>
+  <div><span>🎧</span>24/7 Support</div>
+</div>
+
+<div class="box" id="sellerBox">
+  <h2>Sell on MarketLanka</h2>
+  <input id="sName" placeholder="Product name *">
+  <input id="sPrice" type="number" placeholder="Price (Rs.) *">
+  <select id="sCat">
+    <option>Electronics</option>
+    <option>Fashion</option>
+    <option>Home &amp; Living</option>
+    <option>Beauty</option>
+  </select>
+  <input id="sImg" placeholder="Product image URL (optional)">
+  <button class="primary" onclick="addProduct()">Publish Product</button>
+</div>
+
+<div class="box" id="detail"></div>
+
+<div class="box" id="cartBox">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <h3 id="total"></h3>
+  <input id="cName" placeholder="Full name *">
+  <input id="cPhone" placeholder="Mobile number *">
+  <input id="cAddress" placeholder="Delivery address *">
+  <button class="primary" onclick="orderWhatsApp()">Place Order via WhatsApp</button>
+</div>
+
+<div class="section" id="shop">
+  <h2>⚡ Flash Deals <small style="color:#ff7a00" id="timer"></small></h2>
+  <a href="#" onclick="filterCat('All');return false">See All →</a>
+</div>
+<div class="flash" id="flash"></div>
+
+<section class="sellerBanner">
+  <div>
+    <h2>Become a Seller</h2>
+    <p>Start selling today and reach customers islandwide.</p>
+    <button onclick="toggleSeller()">Open Your Shop →</button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500" alt="Seller">
+</section>
+
+<div class="section"><h2>Popular Categories</h2><a href="#">See All →</a></div>
+<div class="pop">
+  <div onclick="filterCat('Electronics')"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400" alt="">Electronics</div>
+  <div onclick="filterCat('Fashion')"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400" alt="">Fashion</div>
+  <div onclick="filterCat('Home & Living')"><img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400" alt="">Home &amp; Living</div>
+  <div onclick="filterCat('Beauty')"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400" alt="">Beauty</div>
+</div>
+
+<div class="section">
+  <h2>Recommended For You</h2>
+  <a href="#" onclick="filterCat('All');return false">See All →</a>
+</div>
+<div class="grid" id="products"></div>
+
+<footer>
+  <b style="color:#fff">MarketLanka.com.lk</b>
+  <p>Quality products. Honest prices. Fast islandwide delivery.</p>
+  <p>WhatsApp: 075 428 8940</p>
+</footer>
+
+<nav class="bottom">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<br>Home</button>
+  <button onclick="filterCat('All')">▦<br>Categories</button>
+  <button class="plus" onclick="toggleSeller()">+</button>
+  <button onclick="showCart()">🛒<br>Cart</button>
+  <button onclick="toast('Account coming soon')">👤<br>Account</button>
+</nav>
+
+<div id="toast"></div>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
