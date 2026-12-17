@@ -1,4 +1,3 @@
-alert("features loaded");
 // MarketLanka extra features - wishlist, notifications, location, account
 let wishlist = JSON.parse(localStorage.getItem("ml_wishlist") || "[]");
 
@@ -121,3 +120,4 @@ window.saveAccount = function() {
   toast("Welcome, " + name);
 };
 accountBtn.onclick = showAccount;
+alert("features finished");
